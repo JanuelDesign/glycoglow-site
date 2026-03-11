@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Glycoglow · Beauty Food Inteligente | Cacao Nutricosmético</title>
+    <meta name="description" content="La primera línea de cacao nutricosmético con probióticos y activos de belleza. Combate la inflamación para un bienestar 360°.">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind (CDN para rapidez) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'glyco-cream': '#FAF7F2',
+                        'glyco-beige': '#E8DFD5',
+                        'glyco-taupe': '#B8A99A',
+                        'glyco-brown': '#8B7355',
+                        'glyco-dark': '#3D3229',
+                        'glyco-gold': '#C9A962',
+                        'glyco-pink': '#E8D5D0',
+                        'glyco-green': '#A8B5A0',
+                        'glyco-teal': '#5A8A8A'
+                    },
+                    fontFamily: {
+                        'serif': ['Playfair Display', 'serif'],
+                        'sans': ['Inter', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        /* Smooth scrolling */
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        /* Grain texture overlay */
+        .grain-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 50;
+            opacity: 0.03;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+        }
+        
+        /* Fade-in animation */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+        
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* Product cards */
+        .product-card {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .product-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px -15px rgba(61, 50, 41, 0.2);
+        }
+        
+        /* Buttons */
+        .btn-primary {
+            background: linear-gradient(135deg, #3D3229 0%, #5A4A3A 100%);
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(61, 50, 41, 0.3);
+        }
+        
+        /* Cart sidebar */
+        .cart-sidebar {
+            transform: translateX(100%);
+            transition: transform 0.3s ease;
+        }
+        
+        .cart-sidebar.open {
+            transform: translateX(0);
+        }
+        
+        /* Quantity buttons */
+        .quantity-btn {
+            transition: all 0.2s ease;
+        }
+        
+        .quantity-btn:hover {
+            background-color: #E8DFD5;
+        }
+        
+        /* Floating animation for hero image */
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        .float-animation {
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        /* Mobile menu */
+        .mobile-menu {
+            transition: max-height 0.3s ease;
+        }
+    </style>
+</head>
+<body class="font-sans text-glyco-dark bg-glyco-cream overflow-x-hidden relative">
+
+    <!-- Grain Overlay -->
+    <div class="grain-overlay"></div>
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-40 bg-glyco-cream/90 backdrop-blur-md border-b border-glyco-beige" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <div class="flex items-center">
+                    <span class="font-serif text-2xl font-semibold tracking-wide text-glyco-dark">Glycoglow</span>
+                    <span class="ml-2 text-xs text-glyco-taupe uppercase tracking-widest hidden sm:block">Beauty Food</span>
+                </div>
+                
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#productos" class="text-sm uppercase tracking-wider hover:text-glyco-gold transition-colors">Productos</a>
+                    <a href="#beneficios" class="text-sm uppercase tracking-wider hover:text-glyco-gold transition-colors">Beneficios</a>
+                    <a href="#ciencia" class="text-sm uppercase tracking-wider hover:text-glyco-gold transition-colors">Ciencia</a>
+                    <a href="#ritual" class="text-sm uppercase tracking-wider hover:text-glyco-gold transition-colors">Ritual</a>
+                    <a href="#testimonios" class="text-sm uppercase tracking-wider hover:text-glyco-gold transition-colors">Testimonios</a>
+                </div>
+                
+                <!-- Cart & Mobile Menu Buttons -->
+                <div class="flex items-center space-x-4">
+                    <button onclick="toggleCart()" class="relative p-2 hover:bg-glyco-beige rounded-full transition-colors">
+                        <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+                        <span id="cart-count" class="absolute -top-1 -right-1 bg-glyco-dark text-white text-xs w-5 h-5 rounded-full flex items-center justify-center hidden">0</span>
+                    </button>
+                    <button class="md:hidden p-2" onclick="toggleMobileMenu()">
+                        <i data-lucide="menu" class="w-6 h-6"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-glyco-cream border-t border-glyco-beige">
+            <div class="px-4 pt-2 pb-6 space-y-2">
+                <a href="#productos" class="block py-3 text-sm uppercase tracking-wider border-b border-glyco-beige">Productos</a>
+                <a href="#beneficios" class="block py-3 text-sm uppercase tracking-wider border-b border-glyco-beige">Beneficios</a>
+                <a href="#ciencia" class="block py-3 text-sm uppercase tracking-wider border-b border-glyco-beige">Ciencia</a>
+                <a href="#ritual" class="block py-3 text-sm uppercase tracking-wider border-b border-glyco-beige">Ritual</a>
+                <a href="#testimonios" class="block py-3 text-sm uppercase tracking-wider">Testimonios</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Cart Sidebar -->
+    <div id="cart-overlay" class="fixed inset-0 bg-black/50 z-50 hidden transition-opacity" onclick="toggleCart()"></div>
+    <div id="cart-sidebar" class="cart-sidebar fixed right-0 top-0 h-full w-full max-w-md bg-white z-50 shadow-2xl flex flex-col">
+        <div class="p-6 border-b border-glyco-beige flex justify-between items-center bg-glyco-cream">
+            <h3 class="font-serif text-xl">Tu Carrito</h3>
+            <button onclick="toggleCart()" class="p-2 hover:bg-glyco-beige rounded-full">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+        </div>
+        
+        <div id="cart-items" class="flex-1 overflow-y-auto p-6 space-y-4">
+            <!-- Cart items will be rendered here -->
+            <div class="text-center text-glyco-taupe py-12 empty-cart-message">
+                <i data-lucide="shopping-bag" class="w-12 h-12 mx-auto mb-4 opacity-30"></i>
+                <p>Tu carrito está vacío</p>
+            </div>
+        </div>
+        
+        <div class="p-6 border-t border-glyco-beige bg-glyco-cream">
+            <div class="flex justify-between mb-4 text-lg font-medium">
+                <span>Total</span>
+                <span id="cart-total">€0.00</span>
+            </div>
+            <button onclick="checkout()" class="w-full btn-primary text-white py-4 rounded-full font-medium uppercase tracking-wider text-sm">
+                Finalizar Compra
+            </button>
+            <p class="text-xs text-center mt-4 text-glyco-taupe">Envío gratis en pedidos superiores a €50</p>
+        </div>
+    </div>
+
+    <!-- HERO SECTION -->
+    <section class="relative min-h-screen flex items-center pt-20 overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-br from-glyco-cream via-glyco-beige to-glyco-cream"></div>
+        
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 grid lg:grid-cols-2 gap-12 items-center">
+            <div class="fade-in">
+                <div class="inline-block px-4 py-2 bg-white/50 rounded-full text-xs uppercase tracking-widest text-glyco-brown mb-6 border border-glyco-beige">
+                    Beauty Food · Nutricosmética
+                </div>
+                <h1 class="font-serif text-5xl md:text-7xl lg:text-7xl leading-tight mb-6 text-glyco-dark">
+                    La primera línea de<br>
+                    <span class="italic text-glyco-brown">cacao nutricosmético</span>
+                </h1>
+                <p class="text-lg md:text-xl text-glyco-brown/80 mb-8 max-w-lg leading-relaxed">
+                    Combinamos el placer del cacao orgánico con probióticos y activos de belleza. Atacamos la inflamación para un bienestar 360°.
+                </p>
+                
+                <!-- Stats -->
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-6 mb-8">
+                    <div>
+                        <div class="text-2xl font-serif font-bold text-glyco-dark">100%</div>
+                        <div class="text-xs uppercase tracking-wider text-glyco-taupe">Sugar Free</div>
+                    </div>
+                    <div>
+                        <div class="text-2xl font-serif font-bold text-glyco-dark">5,000+</div>
+                        <div class="text-xs uppercase tracking-wider text-glyco-taupe">UFC Probióticos</div>
+                    </div>
+                    <div>
+                        <div class="text-2xl font-serif font-bold text-glyco-dark">85%</div>
+                        <div class="text-xs uppercase tracking-wider text-glyco-taupe">Cacao Orgánico</div>
+                    </div>
+                    <div>
+                        <div class="text-2xl font-serif font-bold text-glyco-dark">30</div>
+                        <div class="text-xs uppercase tracking-wider text-glyco-taupe">Porciones por bolsa</div>
+                    </div>
+                </div>
+                
+                <div class="flex flex-col sm:flex-row gap-4">
+                    <a href="#productos" class="btn-primary text-white px-8 py-4 rounded-full font-medium uppercase tracking-wider text-sm inline-block text-center">
+                        Comprar Ahora
+                    </a>
+                    <a href="#beneficios" class="border-2 border-glyco-dark text-glyco-dark px-8 py-4 rounded-full font-medium uppercase tracking-wider text-sm hover:bg-glyco-dark hover:text-white transition-all inline-block text-center">
+                        Descubrir Beneficios
+                    </a>
+                </div>
+            </div>
+            
+            <div class="relative fade-in" style="transition-delay: 0.2s;">
+                <div class="float-animation relative z-10">
+                    <img src="img/header.webp"
+                         alt="Glycoglow Original" 
+                         class="w-full max-w-md mx-auto drop-shadow-2xl rounded-3xl">
+                </div>
+                <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[120%] h-[120%] bg-glyco-gold/20 rounded-full blur-3xl -z-10"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROBLEM SECTION -->
+    <section class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 fade-in">
+                <h2 class="font-serif text-4xl md:text-5xl mb-4">El problema · <span class="italic text-glyco-brown">por qué ahora</span></h2>
+                <div class="w-24 h-px bg-glyco-gold mx-auto"></div>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="fade-in p-8 border border-glyco-beige rounded-2xl hover:shadow-xl transition-shadow bg-glyco-cream/30">
+                    <h3 class="font-serif text-xl mb-3">Endulzantes inflamatorios</h3>
+                    <p class="text-glyco-brown/70 leading-relaxed">Chocolates "saludables" con Maltitol (alto IG, gases) no aptos para resistencia a insulina.</p>
+                </div>
+                
+                <div class="fade-in p-8 border border-glyco-beige rounded-2xl hover:shadow-xl transition-shadow bg-glyco-cream/30" style="transition-delay: 0.1s;">
+                    <h3 class="font-serif text-xl mb-3">Desconexión beauty-food</h3>
+                    <p class="text-glyco-brown/70 leading-relaxed">Existen productos para piel o snacks, pero nada que fusione ambos mundos de forma deliciosa.</p>
+                </div>
+                
+                <div class="fade-in p-8 border border-glyco-beige rounded-2xl hover:shadow-xl transition-shadow bg-glyco-cream/30" style="transition-delay: 0.2s;">
+                    <h3 class="font-serif text-xl mb-3">Epidemia oculta</h3>
+                    <p class="text-glyco-brown/70 leading-relaxed">Millones de mujeres sufren desequilibrio vaginal y cutáneo por exceso de azúcar y falta de probióticos.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- BENEFITS / SOLUTION SECTION -->
+    <section id="beneficios" class="py-24 bg-glyco-cream">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 fade-in">
+                <h2 class="font-serif text-4xl md:text-5xl mb-4">Solución <span class="text-glyco-gold">triple acción</span></h2>
+                <p class="text-glyco-brown/70 max-w-2xl mx-auto">Glycoglow actúa en tres frentes para un bienestar integral.</p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="fade-in bg-white p-8 rounded-2xl shadow-lg border border-glyco-beige">
+                    <div class="w-12 h-12 bg-glyco-dark rounded-full flex items-center justify-center mb-6 text-white">
+                        <i data-lucide="activity" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="font-serif text-xl mb-3">Salud metabólica</h3>
+                    <p class="text-glyco-brown/70">100% sugar free · Alulosa/Eritritol (IG 0). Cacao puro como prebiótico. Seguro para resistencia a insulina.</p>
+                </div>
+                
+                <div class="fade-in bg-white p-8 rounded-2xl shadow-lg border border-glyco-beige" style="transition-delay: 0.1s;">
+                    <div class="w-12 h-12 bg-glyco-dark rounded-full flex items-center justify-center mb-6 text-white">
+                        <i data-lucide="droplets" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="font-serif text-xl mb-3">Salud de la piel</h3>
+                    <p class="text-glyco-brown/70">Colágeno hidrolizado (I y III) + Ácido Hialurónico biodisponible. Hidratación y elasticidad profundas.</p>
+                </div>
+                
+                <div class="fade-in bg-white p-8 rounded-2xl shadow-lg border border-glyco-beige" style="transition-delay: 0.2s;">
+                    <div class="w-12 h-12 bg-glyco-dark rounded-full flex items-center justify-center mb-6 text-white">
+                        <i data-lucide="heart" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="font-serif text-xl mb-3">Salud íntima</h3>
+                    <p class="text-glyco-brown/70">Probióticos L. rhamnosus & reuteri · Ácido caprílico · Canela de Ceilán. Restaura pH vaginal y combate Candida.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PRODUCTS SECTION -->
+    <section id="productos" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 fade-in">
+                <span class="text-xs uppercase tracking-widest text-glyco-brown mb-4 block">Nuestra línea</span>
+                <h2 class="font-serif text-4xl md:text-5xl mb-4">Productos <span class="text-glyco-gold">Glycoglow</span></h2>
+                <p class="text-glyco-brown/70 max-w-2xl mx-auto">Cada fórmula está diseñada para objetivos específicos de bienestar, manteniendo el placer del cacao premium.</p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Product 1: Original Pouch -->
+                <div class="product-card bg-glyco-cream rounded-3xl overflow-hidden shadow-lg fade-in">
+                    <div class="relative aspect-square bg-gradient-to-b from-glyco-beige to-glyco-cream p-8 flex items-center justify-center">
+                        <img style="border-radius: 20px;" src="img/glyco.webp" 
+                             alt="Glycoglow Original" 
+                             class="w-full h-full object-contain">
+                        <div class="absolute top-4 right-4 bg-glyco-dark text-white text-xs px-3 py-1 rounded-full">Más Vendido</div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-serif text-2xl mb-2">Glycoglow Original</h3>
+                        <p class="text-sm text-glyco-taupe mb-4 uppercase tracking-wider">Pouch 300g · 30 días</p>
+                        <p class="text-glyco-brown/70 mb-6 text-sm leading-relaxed">Cacao + Colágeno + Ácido Hialurónico + Probióticos. El clásico para piel luminosa y equilibrio interno.</p>
+                        
+                        <div class="flex items-center justify-between mb-6">
+                            <div>
+                                <span class="text-2xl font-serif">€49.00</span>
+                                <span class="text-sm text-glyco-taupe line-through ml-2">€65.00</span>
+                            </div>
+                            <div class="flex items-center border border-glyco-beige rounded-full">
+                                <button onclick="updateQuantity('original', -1)" class="quantity-btn px-3 py-1 rounded-l-full">-</button>
+                                <span id="qty-original" class="px-3 text-sm">1</span>
+                                <button onclick="updateQuantity('original', 1)" class="quantity-btn px-3 py-1 rounded-r-full">+</button>
+                            </div>
+                        </div>
+                        
+                        <button onclick="addToCart('original', 'Glycoglow Original', 49.00)" class="w-full btn-primary text-white py-3 rounded-full font-medium uppercase tracking-wider text-sm">
+                            Añadir al Carrito
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Product 2: Chocolate Bar -->
+                <div class="product-card bg-glyco-cream rounded-3xl overflow-hidden shadow-lg fade-in" style="transition-delay: 0.1s;">
+                    <div class="relative aspect-square bg-gradient-to-b from-glyco-dark/10 to-glyco-cream p-8 flex items-center justify-center">
+                        <img style="border-radius: 20px;" src="img/skincare.webp" 
+                             alt="Glycoglow Barra" 
+                             class="w-full h-full object-contain">
+                        <div class="absolute top-4 right-4 bg-glyco-gold text-white text-xs px-3 py-1 rounded-full">Nuevo</div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-serif text-2xl mb-2">Skin Care Chocolate</h3>
+                        <p class="text-sm text-glyco-taupe mb-4 uppercase tracking-wider">Barra 80g · 85% Cacao</p>
+                        <p class="text-glyco-brown/70 mb-6 text-sm leading-relaxed">Chocolate funcional con colágeno y probióticos. El snack beauty perfecto.</p>
+                        
+                        <div class="flex items-center justify-between mb-6">
+                            <div>
+                                <span class="text-2xl font-serif">€8.50</span>
+                            </div>
+                            <div class="flex items-center border border-glyco-beige rounded-full">
+                                <button onclick="updateQuantity('bar', -1)" class="quantity-btn px-3 py-1 rounded-l-full">-</button>
+                                <span id="qty-bar" class="px-3 text-sm">1</span>
+                                <button onclick="updateQuantity('bar', 1)" class="quantity-btn px-3 py-1 rounded-r-full">+</button>
+                            </div>
+                        </div>
+                        
+                        <button onclick="addToCart('bar', 'Skin Care Chocolate', 8.50)" class="w-full btn-primary text-white py-3 rounded-full font-medium uppercase tracking-wider text-sm">
+                            Añadir al Carrito
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Product 3: Bloom (Fertility) -->
+                <div class="product-card bg-glyco-cream rounded-3xl overflow-hidden shadow-lg fade-in" style="transition-delay: 0.2s;">
+                    <div class="relative aspect-square bg-gradient-to-b from-glyco-green/20 to-glyco-cream p-8 flex items-center justify-center">
+                        <img style="border-radius: 20px;" src="img/bloom.webp" 
+                             alt="Glycoglow Bloom" 
+                             class="w-full h-full object-contain">
+                        <div class="absolute top-4 right-4 bg-glyco-green text-white text-xs px-3 py-1 rounded-full">Fertilidad</div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-serif text-2xl mb-2">Glycoglow Bloom</h3>
+                        <p class="text-sm text-glyco-taupe mb-4 uppercase tracking-wider">Fertility Edition · 300g</p>
+                        <p class="text-glyco-brown/70 mb-6 text-sm leading-relaxed">Cacao premium + complejo de nutrientes para la concepción. Apoyo hormonal natural.</p>
+                        
+                        <div class="flex items-center justify-between mb-6">
+                            <div>
+                                <span class="text-2xl font-serif">€54.00</span>
+                            </div>
+                            <div class="flex items-center border border-glyco-beige rounded-full">
+                                <button onclick="updateQuantity('bloom', -1)" class="quantity-btn px-3 py-1 rounded-l-full">-</button>
+                                <span id="qty-bloom" class="px-3 text-sm">1</span>
+                                <button onclick="updateQuantity('bloom', 1)" class="quantity-btn px-3 py-1 rounded-r-full">+</button>
+                            </div>
+                        </div>
+                        
+                        <button onclick="addToCart('bloom', 'Glycoglow Bloom', 54.00)" class="w-full btn-primary text-white py-3 rounded-full font-medium uppercase tracking-wider text-sm">
+                            Añadir al Carrito
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SCIENCE SECTION -->
+    <section id="ciencia" class="py-24 bg-glyco-cream">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 fade-in">
+                <h2 class="font-serif text-4xl md:text-5xl mb-4">La ciencia <span class="text-glyco-gold">y los insumos</span></h2>
+            </div>
+            
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6 mb-16">
+                <div class="fade-in text-center">
+                    <div class="w-16 h-16 bg-glyco-dark rounded-full flex items-center justify-center mx-auto mb-4 text-white">
+                        <i data-lucide="leaf" class="w-8 h-8"></i>
+                    </div>
+                    <h4 class="font-medium">Cacao orgánico</h4>
+                    <p class="text-sm text-glyco-taupe">polifenoles · prebiótico</p>
+                </div>
+                
+                <div class="fade-in text-center" style="transition-delay: 0.1s;">
+                    <div class="w-16 h-16 bg-glyco-dark rounded-full flex items-center justify-center mx-auto mb-4 text-white">
+                        <i data-lucide="test-tube" class="w-8 h-8"></i>
+                    </div>
+                    <h4 class="font-medium">Edulcorantes premium</h4>
+                    <p class="text-sm text-glyco-taupe">Alulosa · Eritritol IG 0</p>
+                </div>
+                
+                <div class="fade-in text-center" style="transition-delay: 0.2s;">
+                    <div class="w-16 h-16 bg-glyco-dark rounded-full flex items-center justify-center mx-auto mb-4 text-white">
+                        <i data-lucide="shield" class="w-8 h-8"></i>
+                    </div>
+                    <h4 class="font-medium">Ácido caprílico</h4>
+                    <p class="text-sm text-glyco-taupe">perfora membrana Candida</p>
+                </div>
+                
+                <div class="fade-in text-center" style="transition-delay: 0.3s;">
+                    <div class="w-16 h-16 bg-glyco-dark rounded-full flex items-center justify-center mx-auto mb-4 text-white">
+                        <i data-lucide="dna" class="w-8 h-8"></i>
+                    </div>
+                    <h4 class="font-medium">Probióticos específicos</h4>
+                    <p class="text-sm text-glyco-taupe">L. rhamnosus + reuteri</p>
+                </div>
+            </div>
+            
+            <!-- Comparison Table -->
+            <div class="fade-in bg-white rounded-3xl p-8 shadow-xl overflow-x-auto">
+                <h3 class="font-serif text-2xl mb-6 text-center">Vs. competencia · <span class="text-glyco-gold">no hay comparación</span></h3>
+                
+                <table class="w-full min-w-[600px]">
+                    <thead>
+                        <tr class="border-b border-glyco-beige">
+                            <th class="text-left py-4 px-2"></th>
+                            <th class="text-left py-4 px-2 font-medium text-glyco-taupe">Chocolate fit común</th>
+                            <th class="text-left py-4 px-2 font-medium text-glyco-gold">Glycoglow ✦</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="border-b border-glyco-beige">
+                            <td class="py-4 px-2 font-medium">Endulzante</td>
+                            <td class="py-4 px-2 text-glyco-taupe">Maltitol (gases, alto IG)</td>
+                            <td class="py-4 px-2 text-glyco-dark">Alulosa / Eritritol · IG 0</td>
+                        </tr>
+                        <tr class="border-b border-glyco-beige">
+                            <td class="py-4 px-2 font-medium">Ingrediente clave</td>
+                            <td class="py-4 px-2 text-glyco-taupe">Proteína de suero / fibra</td>
+                            <td class="py-4 px-2 text-glyco-dark">Ác. Hialurónico + Colágeno + Probióticos</td>
+                        </tr>
+                        <tr class="border-b border-glyco-beige">
+                            <td class="py-4 px-2 font-medium">Propósito</td>
+                            <td class="py-4 px-2 text-glyco-taupe">Saciedad / dieta</td>
+                            <td class="py-4 px-2 text-glyco-dark">Salud piel / equilibrio hormonal y vaginal</td>
+                        </tr>
+                        <tr class="border-b border-glyco-beige">
+                            <td class="py-4 px-2 font-medium">Formato</td>
+                            <td class="py-4 px-2 text-glyco-taupe">Barra (snack)</td>
+                            <td class="py-4 px-2 text-glyco-dark">Polvo · suplemento funcional alta absorción</td>
+                        </tr>
+                        <tr>
+                            <td class="py-4 px-2 font-medium">Público</td>
+                            <td class="py-4 px-2 text-glyco-taupe">Atletas / general</td>
+                            <td class="py-4 px-2 text-glyco-dark">Mujeres conscientes (skincare + bienestar)</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- RITUAL SECTION -->
+    <section id="ritual" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 fade-in">
+                <h2 class="font-serif text-4xl md:text-5xl mb-4">Ritual <span class="text-glyco-gold">de uso</span></h2>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="fade-in text-center p-8">
+                    <div class="w-12 h-12 bg-glyco-gold rounded-full flex items-center justify-center mx-auto mb-4 text-white font-bold">1</div>
+                    <h3 class="font-serif text-xl mb-3">Mañana (probiótico)</h3>
+                    <p class="text-glyco-brown/70">En ayunas para colonización vaginal óptima. Mezclar con líquido tibio (no hirviendo).</p>
+                </div>
+                
+                <div class="fade-in text-center p-8" style="transition-delay: 0.1s;">
+                    <div class="w-12 h-12 bg-glyco-gold rounded-full flex items-center justify-center mx-auto mb-4 text-white font-bold">2</div>
+                    <h3 class="font-serif text-xl mb-3">Noche (beauty)</h3>
+                    <p class="text-glyco-brown/70">Antes de dormir potencia la regeneración de colágeno. Relaja y nutre.</p>
+                </div>
+                
+                <div class="fade-in text-center p-8" style="transition-delay: 0.2s;">
+                    <div class="w-12 h-12 bg-glyco-gold rounded-full flex items-center justify-center mx-auto mb-4 text-white font-bold">✧</div>
+                    <h3 class="font-serif text-xl mb-3">Preparación clave</h3>
+                    <p class="text-glyco-brown/70">Agua tibia (menos de 50°C) para preservar probióticos vivos y activos.</p>
+                </div>
+            </div>
+            
+            <p class="text-center mt-8 text-sm text-glyco-taupe">Fase ataque (15 días): 2 veces/día · Mantenimiento: 1 vez/día</p>
+        </div>
+    </section>
+
+    <!-- TESTIMONIALS SECTION -->
+    <section id="testimonios" class="py-24 bg-glyco-cream">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 fade-in">
+                <h2 class="font-serif text-4xl md:text-5xl mb-4">Lo que dicen <span class="text-glyco-gold">las expertas</span></h2>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="fade-in bg-white p-8 rounded-3xl shadow-lg">
+                    <p class="text-glyco-brown/80 italic mb-6">"Nunca pensé que un chocolate pudiera ser parte de mi rutina de skincare. Mis pacientes lo aman y los resultados en piel son visibles en semanas."</p>
+                    <div>
+                        <p class="font-serif font-semibold">Carolina M.</p>
+                        <p class="text-sm text-glyco-taupe">Nutricionista</p>
+                    </div>
+                </div>
+                
+                <div class="fade-in bg-white p-8 rounded-3xl shadow-lg" style="transition-delay: 0.1s;">
+                    <p class="text-glyco-brown/80 italic mb-6">"Por fin un snack que no sube el índice glucémico y que además cuida la piel. Lo recomiendo a todas mis clientas."</p>
+                    <div>
+                        <p class="font-serif font-semibold">Valentina R.</p>
+                        <p class="text-sm text-glyco-taupe">Fitness Coach</p>
+                    </div>
+                </div>
+                
+                <div class="fade-in bg-white p-8 rounded-3xl shadow-lg" style="transition-delay: 0.2s;">
+                    <p class="text-glyco-brown/80 italic mb-6">"La combinación de colágeno hidrolizado con probióticos vaginales es innovadora. El formato en cacao mejora la adherencia al tratamiento."</p>
+                    <div>
+                        <p class="font-serif font-semibold">Isabella G.</p>
+                        <p class="text-sm text-glyco-taupe">Dermatóloga</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ / CTA SECTION -->
+    <section class="py-24 bg-white">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 class="font-serif text-4xl md:text-5xl mb-8 fade-in">¿Lista para tu <span class="text-glyco-gold">ritual glow</span>?</h2>
+            <p class="text-lg text-glyco-brown/80 mb-12 fade-in">Únete a miles de mujeres que ya transformaron su bienestar con Glycoglow.</p>
+            
+            <a href="#productos" class="btn-primary text-white px-12 py-5 rounded-full font-medium uppercase tracking-wider text-lg inline-block fade-in">
+                Comprar Ahora
+            </a>
+            
+            <div class="mt-16 grid md:grid-cols-2 gap-8 text-left fade-in">
+                <div class="border border-glyco-beige rounded-2xl p-6">
+                    <h3 class="font-serif text-xl mb-3">¿Es seguro para diabéticas?</h3>
+                    <p class="text-glyco-brown/70">Sí, nuestro edulcorante (Alulosa/Eritritol) tiene índice glucémico 0 y no afecta los niveles de insulina.</p>
+                </div>
+                <div class="border border-glyco-beige rounded-2xl p-6">
+                    <h3 class="font-serif text-xl mb-3">¿Cuánto tiempo tarda en notarse?</h3>
+                    <p class="text-glyco-brown/70">La fase de ataque de 15 días ya muestra mejoras en energía y piel. Para resultados profundos, recomendamos 3 meses.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-glyco-dark text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-4 gap-8">
+                <div>
+                    <span class="font-serif text-2xl font-semibold">Glycoglow</span>
+                    <p class="text-sm text-glyco-taupe mt-2">Beauty Food Inteligente</p>
+                </div>
+                <div>
+                    <h4 class="font-medium mb-4">Productos</h4>
+                    <ul class="space-y-2 text-sm text-glyco-taupe">
+                        <li><a href="#productos" class="hover:text-white transition-colors">Original</a></li>
+                        <li><a href="#productos" class="hover:text-white transition-colors">Skin Care Bar</a></li>
+                        <li><a href="#productos" class="hover:text-white transition-colors">Bloom Fertility</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-medium mb-4">Información</h4>
+                    <ul class="space-y-2 text-sm text-glyco-taupe">
+                        <li><a href="#beneficios" class="hover:text-white transition-colors">Beneficios</a></li>
+                        <li><a href="#ciencia" class="hover:text-white transition-colors">Ciencia</a></li>
+                        <li><a href="#ritual" class="hover:text-white transition-colors">Ritual</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-medium mb-4">Contacto</h4>
+                    <ul class="space-y-2 text-sm text-glyco-taupe">
+                        <li>hola@glycoglow.com</li>
+                        <li>IG: @glycoglow</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-glyco-brown/30 mt-12 pt-8 text-center text-sm text-glyco-taupe">
+                <p>© 2026 Glycoglow. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+        
+        // Mobile menu toggle
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+        
+        // Cart functionality
+        let cart = [];
+        let quantities = {
+            'original': 1,
+            'bar': 1,
+            'bloom': 1
+        };
+        
+        function updateQuantity(product, change) {
+            const newQty = quantities[product] + change;
+            if (newQty >= 1 && newQty <= 10) {
+                quantities[product] = newQty;
+                document.getElementById(`qty-${product}`).textContent = newQty;
+            }
+        }
+        
+        function addToCart(productId, name, price) {
+            const quantity = quantities[productId];
+            
+            // Check if product already in cart
+            const existingItem = cart.find(item => item.id === productId);
+            
+            if (existingItem) {
+                existingItem.quantity += quantity;
+            } else {
+                cart.push({
+                    id: productId,
+                    name: name,
+                    price: price,
+                    quantity: quantity
+                });
+            }
+            
+            // Reset quantity for this product
+            quantities[productId] = 1;
+            document.getElementById(`qty-${productId}`).textContent = '1';
+            
+            // Update cart UI
+            updateCartUI();
+            
+            // Open cart
+            if (!document.getElementById('cart-sidebar').classList.contains('open')) {
+                toggleCart();
+            }
+            
+            // Show feedback
+            alert(`${name} añadido al carrito`);
+        }
+        
+        function updateCartUI() {
+            const cartItems = document.getElementById('cart-items');
+            const cartCount = document.getElementById('cart-count');
+            const cartTotal = document.getElementById('cart-total');
+            
+            if (cart.length === 0) {
+                cartItems.innerHTML = `
+                    <div class="text-center text-glyco-taupe py-12">
+                        <i data-lucide="shopping-bag" class="w-12 h-12 mx-auto mb-4 opacity-30"></i>
+                        <p>Tu carrito está vacío</p>
+                    </div>
+                `;
+                cartCount.classList.add('hidden');
+                cartTotal.textContent = '€0.00';
+            } else {
+                let html = '';
+                let total = 0;
+                let itemCount = 0;
+                
+                cart.forEach(item => {
+                    const subtotal = item.price * item.quantity;
+                    total += subtotal;
+                    itemCount += item.quantity;
+                    
+                    html += `
+                        <div class="flex gap-4 border-b border-glyco-beige pb-4">
+                            <div class="w-16 h-16 bg-glyco-beige rounded-lg flex-shrink-0"></div>
+                            <div class="flex-1">
+                                <h4 class="font-medium">${item.name}</h4>
+                                <p class="text-sm text-glyco-taupe">Cantidad: ${item.quantity}</p>
+                                <p class="text-sm font-medium">€${subtotal.toFixed(2)}</p>
+                            </div>
+                            <button onclick="removeFromCart('${item.id}')" class="text-glyco-taupe hover:text-red-500">
+                                <i data-lucide="trash-2" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                    `;
+                });
+                
+                cartItems.innerHTML = html;
+                cartCount.textContent = itemCount;
+                cartCount.classList.remove('hidden');
+                cartTotal.textContent = `€${total.toFixed(2)}`;
+            }
+            
+            // Reinitialize icons
+            lucide.createIcons();
+        }
+        
+        function removeFromCart(productId) {
+            cart = cart.filter(item => item.id !== productId);
+            updateCartUI();
+        }
+        
+        function toggleCart() {
+            const sidebar = document.getElementById('cart-sidebar');
+            const overlay = document.getElementById('cart-overlay');
+            
+            sidebar.classList.toggle('open');
+            overlay.classList.toggle('hidden');
+        }
+        
+        function checkout() {
+            if (cart.length === 0) {
+                alert('Tu carrito está vacío');
+                return;
+            }
+            
+            alert('¡Gracias por tu compra! Serás redirigida al proceso de pago.');
+            // Here you would redirect to checkout page or payment gateway
+        }
+        
+        // Close mobile menu on link click
+        document.querySelectorAll('#mobile-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                document.getElementById('mobile-menu').classList.add('hidden');
+            });
+        });
+        
+        // Fade-in on scroll
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1 });
+        
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+        
+        // Trigger fade-in for elements already visible
+        window.addEventListener('load', () => {
+            document.querySelectorAll('.fade-in').forEach(el => {
+                const rect = el.getBoundingClientRect();
+                if (rect.top < window.innerHeight) {
+                    el.classList.add('visible');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
